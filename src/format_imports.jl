@@ -31,7 +31,7 @@ is_using_or_import(x::SyntaxNode) = kind(x) === K"using" || kind(x) === K"import
 function find_using_or_import(x::SyntaxNode)
     if is_using_or_import(x)
         return x.parent
-    elseif iszero(length(children(x)))
+    elseif JuliaSyntax.is_leaf(x)
         return nothing
     else
         for child in children(x)
