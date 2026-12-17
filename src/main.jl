@@ -29,7 +29,9 @@ const JULIAFORMATTER_OPTIONS = (
     whitespace_in_kwargs = true,
     # Annotation/structural changes
     annotate_untyped_fields_with_any = true,
-    format_docstrings = true,
+    # Leave docstrings alone, as Runic does by default. JuliaFormatter's docstring
+    # formatting escapes `"` and `$` inside code blocks of triple-quoted docstrings.
+    format_docstrings = false,
     remove_extra_newlines = true,
     indent_submodule = true,
     separate_kwargs_with_semicolon = true,

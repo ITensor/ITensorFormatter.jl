@@ -234,6 +234,26 @@ end
         end
     end
 
+    @testset "quotes in docstring code blocks are not escaped" begin
+        mktempdir() do dir
+            path = joinpath(dir, "test.jl")
+            src = """
+            \"\"\"
+                f(x)
+
+            ```jldoctest
+            julia> f(("i",))
+            ("i",)
+            ```
+            \"\"\"
+            f(x) = x
+            """
+            write(path, src)
+            @suppress ITensorFormatter.main([path])
+            @test read(path, String) == src
+        end
+    end
+
     @testset "format a directory" begin
         mktempdir() do dir
             path1 = joinpath(dir, "a.jl")
